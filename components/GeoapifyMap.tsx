@@ -30,7 +30,7 @@ type Props = {
   userLocation: Coordinate | null;
   onMarkerPress: (id: string) => void;
   // Fires once the map has loaded and after every pan or zoom.
-  onRegionChangeComplete: (region: MapRegion) => void;
+  onRegionChangeComplete?: (region: MapRegion) => void;
 };
 
 type Command =
@@ -201,7 +201,7 @@ const GeoapifyMap = forwardRef<GeoapifyMapHandle, Props>(function GeoapifyMap(
         send(pendingMove.current);
         pendingMove.current = null;
       }
-    } else if (message.type === 'region') onRegionChangeComplete(message.region);
+    } else if (message.type === 'region') onRegionChangeComplete?.(message.region);
     else if (message.type === 'marker') onMarkerPress(message.id);
   };
 

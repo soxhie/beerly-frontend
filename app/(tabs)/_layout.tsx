@@ -1,8 +1,6 @@
-import { SymbolView } from 'expo-symbols';
 import {  Tabs } from 'expo-router';
 import Colors from '@/constants/Colors';
 import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
 import Ionicons from '@react-native-vector-icons/ionicons'
 import Antdesign from '@react-native-vector-icons/ant-design'
 import Octicons from '@react-native-vector-icons/octicons'

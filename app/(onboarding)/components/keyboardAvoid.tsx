@@ -1,16 +1,16 @@
-import { Animated, Keyboard, Platform, TextInput } from 'react-native';
-import { useEffect, useRef } from 'react';
+import { Animated, Keyboard, Platform, TextInput, useAnimatedValue } from 'react-native';
+import { useCallback, useEffect, useRef } from 'react';
 
 const KEYBOARD_GAP = 50;
 
 // Shifts a view only by the amount needed to bring the focused input above the keyboard
 export default function useKeyboardAvoid() {
-const translateY = useRef(new Animated.Value(0)).current;
-const currentShift = useRef(0);
-const keyboardTop = useRef<number | null>(null);
-const inputBottom = useRef<number | null>(null);
+  const translateY = useAnimatedValue(0);
+  const currentShift = useRef(0);
+  const keyboardTop = useRef<number | null>(null);
+  const inputBottom = useRef<number | null>(null);
 
- const applyShift = () => {
+  const applyShift = useCallback(() => {
     const needed =
       keyboardTop.current !== null && inputBottom.current !== null
         ? Math.max(0, inputBottom.current + KEYBOARD_GAP - keyboardTop.current)
@@ -21,7 +21,7 @@ const inputBottom = useRef<number | null>(null);
       duration: 150,
       useNativeDriver: true,
     }).start();
-  };
+  }, [translateY]);
 
   useEffect(() => {
     const showEvent = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
@@ -38,7 +38,7 @@ const inputBottom = useRef<number | null>(null);
       showSub.remove();
       hideSub.remove();
     };
-  }, []);
+  }, [applyShift]);
 
   const handleFocus = () => {
     TextInput.State.currentlyFocusedInput()?.measureInWindow((_x, y, _w, height) => {

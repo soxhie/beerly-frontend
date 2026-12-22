@@ -1,7 +1,6 @@
 import { Animated, StyleSheet, TextInput, TouchableOpacity, Alert } from 'react-native';
 import { useState } from 'react';
 import { Text, View } from '@/components/Themed';
-import { Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import useKeyboardAvoid from './components/keyboardAvoid';
@@ -114,11 +113,10 @@ export default function Login() {
           </TouchableOpacity>
         </View>
 
-
       <TouchableOpacity onPress={() => router.push('/forgotPassword')}>
         <Text style={styles.link}>Forgot password</Text>
       </TouchableOpacity>
-        <TouchableOpacity onPress={handleLogin} style={styles.Button}>
+        <TouchableOpacity onPress={handleLogin} disabled={loading} style={styles.Button}>
               <Text style={styles.buttonText}>Login</Text>
         </TouchableOpacity>
     

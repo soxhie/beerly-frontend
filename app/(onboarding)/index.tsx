@@ -1,8 +1,6 @@
-import { Button, StyleSheet, TouchableOpacity } from 'react-native';
+import { StyleSheet, TouchableOpacity } from 'react-native';
 import { Text, View } from '@/components/Themed';
-import { navigate } from 'expo-router/build/react-navigation/routers/CommonActions.js';
 import { useRouter } from 'expo-router';
-
 
 export default function Index() {
    const router = useRouter();

@@ -1,7 +1,5 @@
-import { Button, StyleSheet, TextInput, TouchableOpacity } from 'react-native';
-import { Text, View } from '@/components/Themed';
-import { Icon } from 'expo-router';
-import { useRouter } from 'expo-router';
+import { StyleSheet, TextInput, TouchableOpacity } from 'react-native';
+import { View } from '@/components/Themed';
 import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 

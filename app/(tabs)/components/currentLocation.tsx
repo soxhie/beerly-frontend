@@ -1,13 +1,11 @@
 import { SymbolView } from "expo-symbols";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
 import type { LocationStatus } from "@/lib/useUserLocation";
 
 type Props = {
     status: LocationStatus;
     onPress: () => void;
 };
-
-
 
 export default function CurrentLocation({ status, onPress }: Props){
    

@@ -1,7 +1,5 @@
 import { Animated, StyleSheet, TextInput, TouchableOpacity,Alert } from 'react-native';
 import { Text, View } from '@/components/Themed';
-import { Platform } from 'react-native';
-import Password from './components/password';
 import useKeyboardAvoid from './components/keyboardAvoid';
 import { useState } from 'react';
 import { SymbolView } from 'expo-symbols';
@@ -163,7 +161,7 @@ export default function Signup() {
         </TouchableOpacity>
       </View>
      
-      <TouchableOpacity onPress={handleSignup} style={styles.Button}>
+      <TouchableOpacity onPress={handleSignup} disabled={loading} style={styles.Button}>
           <Text style={styles.buttonText}>Sign up</Text>
       </TouchableOpacity>
       </Animated.View>     

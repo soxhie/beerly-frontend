@@ -1,11 +1,8 @@
-import { Alert, TextInput, View, Text, TouchableOpacity } from "react-native";
-import { StyleSheet } from "react-native";
+import { Alert, TextInput, View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { useState } from "react";
-import { useRouter } from "expo-router";
 import { API_URL } from "@/constants/api";
 
 export default function ForgotPassword() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
 
