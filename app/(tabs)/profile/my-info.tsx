@@ -1,6 +1,5 @@
-import { Animated, StyleSheet, TextInput, TouchableOpacity,Alert } from 'react-native';
+import { Animated, StyleSheet, TextInput, TouchableOpacity, Alert, Platform } from 'react-native';
 import { Text, View } from '@/components/Themed';
-import { Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import useKeyboardAvoid from '@/app/(onboarding)/components/keyboardAvoid';
 import { useState, useEffect } from 'react';
@@ -64,7 +63,7 @@ export default function Index(){
       }
     };
     handleGetProfile();
-  }, [token]);
+  }, [token, signOut]);
 
   const pickerDate = dateOfBirth && isValidDate(dateOfBirth) ? new Date(`${dateOfBirth}T00:00:00`) : new Date(2000, 0, 1);
 

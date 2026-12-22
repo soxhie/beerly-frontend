@@ -1,23 +1,16 @@
-import { View } from "@/components/Themed";
+import { View, Text } from "@/components/Themed";
 import { useCallback, useEffect, useState } from "react";
-import { Alert, TouchableOpacity } from "react-native";
+import { Alert, StyleSheet, TouchableOpacity } from "react-native";
 import { API_URL } from "@/constants/api";
 import { useAuth } from "@/context/auth";
-import { Text } from "@/components/Themed";
-import { StyleSheet } from "react-native";
 import { useFocusEffect, useRouter } from 'expo-router';
 
-import { useColorScheme } from "@/components/useColorScheme";
-import Colors from "@/constants/Colors";
 import { getMyBeerReviewIds, getMyReviewIds } from "@/lib/myReviews";
 export default function Profile(){
     const { token, signOut } = useAuth();
-     const colorScheme = useColorScheme();
     const[name,setName]=useState("")
     const[lastName,setLastName]=useState("")
     const[email,setEmail]=useState("")
-    const[dateOfBirth,setDateOfBirth]=useState("")
-    const[loading, setLoading]=useState(false);
     const[userId, setUserId]=useState<string | null>(null);
     const[reviewCount, setReviewCount]=useState(0);
      const router = useRouter();
@@ -34,7 +27,6 @@ export default function Profile(){
   );
   useEffect(() => {
     const handleGetProfile = async () => {
-      setLoading(true);
       try {
         const response = await fetch(`${API_URL}/users/me`, {
           headers: { Authorization: `Bearer ${token}` },
@@ -56,16 +48,13 @@ export default function Profile(){
         setName(user.name);
         setLastName(user.last_name);
         setEmail(user.email);
-        setDateOfBirth(user.date_of_birth);
         setUserId(user.user_id);
       } catch (error) {
         Alert.alert('Error', error instanceof Error ? error.message : 'Could not reach the server');
-      } finally {
-        setLoading(false);
       }
     };
     handleGetProfile();
-  }, [token]);
+  }, [token, signOut]);
 
     return(
         <View style={styles.container}>

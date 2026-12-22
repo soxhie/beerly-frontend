@@ -1,7 +1,5 @@
-import { Animated, StyleSheet, TextInput, TouchableOpacity,Alert } from 'react-native';
-import { Text, View } from '@/components/Themed';
-import { Platform } from 'react-native';
-
+import { StyleSheet, TextInput, TouchableOpacity } from 'react-native';
+import { View } from '@/components/Themed';
 
 import { useState } from 'react';
 import { SymbolView } from 'expo-symbols';
